@@ -15,46 +15,36 @@ const inter = Inter({
 
 export async function generateMetadata({ params }: { params: Promise<{locale: string}> }): Promise<Metadata> {
   const { locale } = await params;
-  
-  const siteUrl = "https://www.egssi.org";
+
+  const siteUrl = "https://gesis-ong.org";
   const ogImage = "/images/gesis.jpeg";
+  const isEn = locale === 'en';
 
-  if (locale === 'en') {
-    const title = "GESIS - Solidarity & Social Impact";
-    const description = "Humanitarian NGO in Benin working to improve living conditions through health, education, and community development.";
-    return {
-      title,
-      description,
-      openGraph: {
-        title,
-        description,
-        url: siteUrl,
-        siteName: "GESIS",
-        images: [{ url: ogImage, width: 800, height: 600, alt: "GESIS Logo" }],
-        locale: "en_US",
-        type: "website",
-      },
-      twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [ogImage],
-      }
-    };
-  }
+  const title = isEn
+    ? "GESIS - Solidarity & Social Impact"
+    : "GESIS - Solidarité & Impact Social";
+  const description = isEn
+    ? "Humanitarian NGO in Benin working to improve living conditions through health, education, and community development."
+    : "ONG humanitaire au Bénin œuvrant pour l'amélioration des conditions de vie à travers la santé, l'éducation et le développement communautaire.";
 
-  const title = "GESIS - Solidarité & Impact Social";
-  const description = "ONG humanitaire au Bénin œuvrant pour l'amélioration des conditions de vie à travers la santé, l'éducation et le développement communautaire.";
   return {
+    metadataBase: new URL(siteUrl),
     title,
     description,
     openGraph: {
       title,
       description,
-      url: siteUrl,
+      url: isEn ? `${siteUrl}/en` : siteUrl,
       siteName: "GESIS",
-      images: [{ url: ogImage, width: 800, height: 600, alt: "Logo GESIS" }],
-      locale: "fr_FR",
+      images: [
+        {
+          url: ogImage,
+          width: 800,
+          height: 600,
+          alt: isEn ? "GESIS Logo" : "Logo GESIS",
+        },
+      ],
+      locale: isEn ? "en_US" : "fr_FR",
       type: "website",
     },
     twitter: {
@@ -62,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{locale: st
       title,
       description,
       images: [ogImage],
-    }
+    },
   };
 }
 
